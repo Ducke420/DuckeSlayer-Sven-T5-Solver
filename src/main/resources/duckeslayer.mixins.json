@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "package": "com.duckeslayer.mixin",
+  "plugin": "com.duckeslayer.mixin.DuckeSlayerMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AccessorHandledScreen",
+    "HideEffectsHudMixin",
+    "HideEffectsInventoryMixin",
+    "OldCrouchMixin",
+    "SvenGlowMixin",
+    "SvenWorldRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

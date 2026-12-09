@@ -1,0 +1,41 @@
+DuckeSlayer
+
+DuckeSlayer is the slayer part of DuckeAddons (MIT, Ducke420) as a mod of
+its own: the Tier V Sven solver, the slayer timer with personal kill
+times, and the slayer profit tracker.
+
+This product includes data derived from NotEnoughUpdates-REPO
+(https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO), used under
+the MIT License: the item names in assets/duckeslayer/items.txt.
+
+The list of items each slayer boss drops (in SlayerProfitTracker) is the
+SlayerProfitTrackerItems constant of SkyHanni-REPO
+(https://github.com/hannibal002/SkyHanni-REPO), used under the MIT
+License. The profit tracker itself is DuckeAddons' Java code, written to
+look and behave like the Slayer Profit Tracker of the SkyHanni mod
+(https://github.com/hannibal002/SkyHanni, LGPL-2.1).
+
+NotEnoughUpdates-REPO is:
+
+  Copyright (c) 2020 Moulberry
+
+  Permission is hereby granted, free of charge, to any person
+  obtaining a copy of this software and associated documentation
+  files (the "Software"), to deal in the Software without
+  restriction, including without limitation the rights to use,
+  copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the
+  Software is furnished to do so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be
+  included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+  OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+  WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+  OTHER DEALINGS IN THE SOFTWARE.

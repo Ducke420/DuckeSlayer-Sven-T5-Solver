@@ -1,0 +1,63 @@
+plugins {
+    // Same toolchain as DuckeAddons: Minecraft 26.2 ships with its official names, so
+    // Loom's non-obfuscated plugin is used and there is no remapping step.
+    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+}
+
+version = "1.3.5"
+group = "com.duckeslayer"
+
+base {
+    archivesName = "DuckeSlayer"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.2"
+    implementation "net.fabricmc:fabric-loader:0.19.3"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.152.2+26.2"
+    // Nothing else: no Kotlin, no Hypixel Mod API. Both are DuckeAddons dependencies
+    // that the parts taken into this mod never needed.
+
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
+    // The kill-times test writes config/duckeaddons/slayer_times.json under the working
+    // folder, as the game does under the game folder. Give it one of its own.
+    workingDir = layout.buildDirectory.dir("test-work").get().asFile
+    doFirst { workingDir.mkdirs() }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.named("jar") {
+    archiveFileName = "DuckeSlayer-${project.version}.jar"
+    from("LICENSE") {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+}

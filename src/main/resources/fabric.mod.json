@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "duckeslayer",
+  "version": "${version}",
+  "name": "DuckeSlayer",
+  "description": "The slayer part of DuckeAddons on its own: the Tier V Sven solver, the slayer timer with your personal kill times, and the slayer profit tracker, plus 1.8.9 Sneak and Hide Status Effects. Shares its settings and data files with DuckeAddons and switches itself off when the full mod is installed.",
+  "authors": [
+    "Ducke420"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.duckeslayer.DuckeSlayerClient"
+    ]
+  },
+  "mixins": [
+    "duckeslayer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
