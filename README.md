@@ -1,4 +1,4 @@
-# DuckeSlayer
+# DuckeSlayer: Sven T5 Solver
 
 Slayer tools for Hypixel SkyBlock, for Minecraft 26.2 on Fabric. DuckeSlayer is the slayer part of DuckeAddons as a small mod of its own.
 
