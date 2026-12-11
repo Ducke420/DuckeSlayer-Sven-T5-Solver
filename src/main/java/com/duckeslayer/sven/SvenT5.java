@@ -124,6 +124,15 @@ public final class SvenT5 {
     /** True while there is a wolf to mark: the world renderer asks before doing anything. */
     public static boolean hasMark() { return target != null || bossOut != null; }
 
+    /** True in a Tier V fight of the player's own: their Chiefs or their boss's wolf have been found. Game thread. */
+    public static boolean inFight() { return !chiefs.isEmpty() || bossId != -1; }
+
+    /** The Chief the boss is hiding in, when the solver is on and has an answer. */
+    public static Entity chiefToKill() { return target; }
+
+    /** The boss while it can be hit, when the solver is on. */
+    public static Entity bossInTheOpen() { return bossOut; }
+
     private static String plain(Component c) {
         return c == null ? "" : c.getString().replaceAll("§.", "").trim();
     }
@@ -184,7 +193,7 @@ public final class SvenT5 {
                 else if (name.contains("Packmaster Soul")) {
                     if (bossTag == null || stand.distanceToSqr(here) < bossTag.distanceToSqr(here)) { bossTag = stand; bossText = name; }
                 }
-                else if (name.contains("SLAYER BOSS") && name.contains(me)) ownerTags.add(stand);
+                else if (name.contains("SLAYER BOSS") && com.duckeslayer.slayer.BossOwner.names(name, me)) ownerTags.add(stand);
                 else if (name.startsWith("Vulnerable")) vulnerableTags.add(stand);
             } else if (e instanceof LivingEntity le && !(e instanceof Player)) {
                 bodies.add(le);

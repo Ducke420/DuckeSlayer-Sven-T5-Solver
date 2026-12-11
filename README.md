@@ -6,6 +6,7 @@ Slayer tools for Hypixel SkyBlock, for Minecraft 26.2 on Fabric. DuckeSlayer is 
 
 - **Tier V Sven solver.** In a Tier V Sven Packmaster fight, highlights the Alpha Chief the boss is hiding in, and the boss itself while it can be hit. Glow, box, or both.
 - **Slayer timer.** A panel that times every boss kill and shows your best and last time for that boss and tier. Times are saved on your own computer. `/killtimes` lists your recent and fastest kills.
+- **Line to your boss.** A line from your crosshair to your own slayer boss, seen through walls. It only ever leads to a boss whose name tag says you spawned it; in a Tier V Sven fight it leads to the wolf the solver marks. `/ds line` switches it.
 - **Slayer profit tracker.** Counts the drops you pick up during slayer quests, prices them, subtracts quest costs, and shows profit and profit per hour. It is a tab of the timer panel, or its own panel next to it with the split button.
 - **1.8.9 Sneak.** Optional 1.8.9-style sneak camera. Off by default.
 - **Hide Status Effects.** Hides the potion effect list in the inventory and the effect icons on screen. On by default.

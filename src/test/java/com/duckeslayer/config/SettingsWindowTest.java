@@ -117,6 +117,7 @@ class SettingsWindowTest {
                 "hud / hud.general / Hide Status Effects",
                 "slayer / slayer.slayertimerhud / Slayer Timer HUD",
                 "slayer / slayer.profitpack / Slayer Profit Tracker",
+                "slayer / slayer.bossline / Line to Your Boss",   // this mod's own: the full mod has no such row
                 "slayer / slayer.wolf / T5 Possessed Wolf Solver",
                 "slayer / slayer.wolf / Highlight Style",
                 "slayer / slayer.wolf / Record T5 Sven Fights"), seen);

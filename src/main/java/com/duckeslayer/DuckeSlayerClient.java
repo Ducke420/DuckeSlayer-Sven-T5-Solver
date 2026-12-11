@@ -6,6 +6,7 @@ import com.duckeslayer.profit.ItemPickupLog;
 import com.duckeslayer.profit.SlayerProfitInventoryUi;
 import com.duckeslayer.profit.SlayerProfitTracker;
 import com.duckeslayer.slayer.SlayerBoss;
+import com.duckeslayer.slayer.BossLine;
 import com.duckeslayer.slayer.SlayerBossEntityTracker;
 import com.duckeslayer.slayer.SlayerCombinedScreen;
 import com.duckeslayer.slayer.SlayerHud;
@@ -73,10 +74,12 @@ public final class DuckeSlayerClient implements ClientModInitializer {
                 try { com.duckeslayer.area.SkyBlockAreaDetector.invalidate(); } catch (Throwable ignored) {}
                 try { SlayerTimer.reset(); } catch (Throwable ignored) {}
                 try { SvenT5.onWorldChange(); } catch (Throwable ignored) {}
+                try { BossLine.clear(); } catch (Throwable ignored) {}
             }
             try { SlayerTimer.tick(); } catch (Throwable ignored) {}
             try { SlayerProfitTracker.tick(); } catch (Throwable ignored) {}
             try { SvenT5.tick(mc); } catch (Throwable ignored) {}
+            try { BossLine.tick(mc); } catch (Throwable ignored) {}
             try { ItemPickupLog.tick(mc); } catch (Throwable ignored) {}
             try { Welcome.tick(mc); } catch (Throwable ignored) {}
         });
@@ -191,6 +194,7 @@ public final class DuckeSlayerClient implements ClientModInitializer {
         say("§7/duckeslayer timer §8- §7slayer timer panel: " + onOff(DuckeAddonsConfig.getBoolean("slayerHudEnabled", true)));
         say("§7/duckeslayer profit §8- §7profit tracker: " + onOff(DuckeAddonsConfig.getBoolean("slayerProfitEnabled", true))
                 + " §8(profit reset <boss|all>, profit session)");
+        say("§7/duckeslayer line §8- §7line to your boss: " + onOff(DuckeAddonsConfig.getBoolean(BossLine.KEY, BossLine.DEFAULT)));
         say("§7/duckeslayer times §8- §7your kill times (also /killtimes)");
         say("§8Drag the panel by its top bar with an inventory open.");
         return 1;
@@ -209,6 +213,10 @@ public final class DuckeSlayerClient implements ClientModInitializer {
                     .executes(ctx -> toggle("slayerHudEnabled", true, "Slayer timer panel", null))
                     .then(ClientCommands.literal("on").executes(ctx -> toggle("slayerHudEnabled", true, "Slayer timer panel", true)))
                     .then(ClientCommands.literal("off").executes(ctx -> toggle("slayerHudEnabled", true, "Slayer timer panel", false))))
+                .then(ClientCommands.literal("line")
+                    .executes(ctx -> toggle(BossLine.KEY, BossLine.DEFAULT, "Line to your boss", null))
+                    .then(ClientCommands.literal("on").executes(ctx -> toggle(BossLine.KEY, BossLine.DEFAULT, "Line to your boss", true)))
+                    .then(ClientCommands.literal("off").executes(ctx -> toggle(BossLine.KEY, BossLine.DEFAULT, "Line to your boss", false))))
                 .then(ClientCommands.literal("profit")
                     .executes(ctx -> toggle("slayerProfitEnabled", true, "Slayer profit tracker", null))
                     .then(ClientCommands.literal("on").executes(ctx -> toggle("slayerProfitEnabled", true, "Slayer profit tracker", true)))

@@ -107,14 +107,15 @@ public final class BoxRender {
         float b = color.getBlue()  / 255f;
         float a = color.getAlpha() / 255f;
 
-        if (throughWalls) com.duckeslayer.render.DuckeRenderTypes.beginXray();
-        VertexConsumer buf = buffers.getBuffer(RenderTypes.lines());
+        // through walls is in the render type, as for the boxes: the GL toggle does nothing in 26.2
+        VertexConsumer buf = buffers.getBuffer(throughWalls
+                ? com.duckeslayer.render.DuckeRenderTypes.xrayLinesType()
+                : RenderTypes.lines());
         line(buf, m,
                 (float) start.x, (float) start.y, (float) start.z,
                 (float) end.x,   (float) end.y,   (float) end.z,
                 r, g, b, a, lineWidth);
         buffers.endBatch(RenderTypes.lines());
-        if (throughWalls) com.duckeslayer.render.DuckeRenderTypes.endXray();
 
         pose.popPose();
     }

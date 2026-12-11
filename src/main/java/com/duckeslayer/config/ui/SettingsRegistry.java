@@ -1,6 +1,7 @@
 package com.duckeslayer.config.ui;
 
 import com.duckeslayer.config.StatusEffectsSetting;
+import com.duckeslayer.slayer.BossLine;
 import com.duckeslayer.sven.SvenT5;
 
 import java.util.ArrayList;
@@ -12,7 +13,8 @@ import java.util.List;
  * <p>Each row is the full DuckeAddons' row of the same name: it sits in the category and
  * section the full mod has it in (same ids, same order), has its label, and is stored
  * where the full mod stores it. So a setting changed here is the setting the full mod
- * shows, and a section folded here is folded there.
+ * shows, and a section folded here is folded there. The one row the full mod does not
+ * have is "Line to Your Boss", in a section of its own.
  *
  * <p>Descriptions are one short line each, saying what the row does and nothing more
  * (user request). The full mod's "Profit Tab in Slayer Timer" row is not here: the split
@@ -49,6 +51,10 @@ public final class SettingsRegistry {
 
         s = c.section("slayer.profitpack", "Item Profit Tracker").keywords("slayers", "coins", "drops", "money");
         s.add(Toggle.of("slayerProfitEnabled", true, "Slayer Profit Tracker", "Tracks slayer drops and profit."));
+
+        // not in the full mod (yet): a section of its own, so nothing of the full mod's is displaced
+        s = c.section("slayer.bossline", "Boss Line").keywords("slayers", "tracer", "line", "find", "esp");
+        s.add(Toggle.of(BossLine.KEY, BossLine.DEFAULT, "Line to Your Boss", "Draws a line from your crosshair to your own boss."));
 
         s = c.section("slayer.wolf", "Wolf Slayer (Sven)")
                 .keywords("slayers", "sven", "packmaster", "wolf", "alpha chief", "possessed", "tier 5", "t5");

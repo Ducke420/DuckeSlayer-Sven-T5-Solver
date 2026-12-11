@@ -288,7 +288,7 @@ public final class SlayerBossEntityTracker {
                 String low = name.toLowerCase();
                 if (low.contains("spawned by")) {
                     sawSpawnedBy = true;
-                    if (name.contains(us)) return true;
+                    if (BossOwner.names(name.replaceAll("\u00A7.", ""), us)) return true;
                 }
             }
             return !sawSpawnedBy;
